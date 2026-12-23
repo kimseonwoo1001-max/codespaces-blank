@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오답노트 — 자격증 공부 도우미</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="오답노트 홈">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8.5A2.5 2.5 0 0 1 18 6v14H7a3 3 0 0 1-3-3V6.5A3 3 0 0 1 7 3.5Zm0 0V17m4-9h4m-4 4h4m-4 4h2" /></svg>
+          </span>
+          <span>오답노트</span>
+        </a>
+
+        <nav class="nav" aria-label="메인 메뉴">
+          <button class="nav-item active" data-view="dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            <span>대시보드</span>
+          </button>
+          <button class="nav-item" data-view="notes">
+            <svg viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m14 3 7 7h-7V3Zm-7 9h7m-7 4h9"/></svg>
+            <span>오답노트</span>
+            <span class="nav-count" id="navCount">0</span>
+          </button>
+          <button class="nav-item" data-view="review">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68"/><path d="M20 3v4.68h-4.68"/></svg>
+            <span>복습하기</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item" id="settingsBtn">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.91 1.91-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20h-2.7v-.09A1.65 1.65 0 0 0 11 18.4a1.65 1.65 0 0 0-1.82.33l-.06.06-1.91-1.91.06-.06A1.65 1.65 0 0 0 7.6 15a1.65 1.65 0 0 0-1.51-1H6v-2.7h.09A1.65 1.65 0 0 0 7.6 10a1.65 1.65 0 0 0-.33-1.82l-.06-.06L9.12 6.2l.06.06A1.65 1.65 0 0 0 11 6.6a1.65 1.65 0 0 0 1-1.51V5H14.7v.09A1.65 1.65 0 0 0 16 6.6a1.65 1.65 0 0 0 1.82-.33l.06-.06 1.91 1.91-.06.06A1.65 1.65 0 0 0 19.4 10a1.65 1.65 0 0 0 1.51 1H21v2.7h-.09A1.65 1.65 0 0 0 19.4 15Z"/></svg>
+            <span>설정</span>
+          </button>
+          <div class="profile">
+            <div class="avatar">김</div>
+            <div class="profile-text"><strong>김민준</strong><span>정보처리기사 준비중</span></div>
+            <button class="profile-more" aria-label="프로필 메뉴">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuBtn" aria-label="메뉴 열기">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" type="search" placeholder="문제 검색..." />
+          </div>
+          <button class="primary-btn" id="addBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            새 오답 추가
+          </button>
+        </header>
+
+        <section class="content" id="dashboardView">
+          <div class="page-heading">
+            <div><p class="eyebrow">오늘의 학습 현황</p><h1>안녕하세요, 민준님!</h1></div>
+            <div class="date-chip" id="todayDate"></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 7h6m-6 4h6m-6 4h4"/></svg></div>
+              <div><span>총 오답 문제</span><strong id="totalStat">0<span>개</span></strong></div>
+              <span class="trend up" id="totalTrend">이번 주 +0</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68"/><path d="M20 3v4.68h-4.68"/></svg></div>
+              <div><span>복습 필요</span><strong id="reviewStat">0<span>개</span></strong></div>
+              <span class="trend warn">지금 시작</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg></div>
+              <div><span>정답률</span><strong id="accuracyStat">0<span>%</span></strong></div>
+              <span class="trend up" id="accuracyTrend">최근 복습 기준</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel recent-panel">
+              <div class="panel-header">
+                <div><h2>최근 오답</h2><p>가장 최근에 틀린 문제를 확인하세요</p></div>
+                <button class="text-btn" data-view-link="notes">전체 보기 <span>›</span></button>
+              </div>
+              <div class="recent-list" id="recentList"></div>
+            </article>
+
+            <article class="panel progress-panel">
+              <div class="panel-header"><div><h2>주간 학습 현황</h2><p>최근 7일간 복습 횟수</p></div></div>
+              <div class="chart" id="weekChart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content hidden" id="notesView">
+          <div class="page-heading">
+            <div><p class="eyebrow">나의 오답 목록</p><h1>오답노트</h1></div>
+          </div>
+          <div class="filter-bar">
+            <div class="chips" id="categoryChips">
+              <button class="chip active" data-category="전체">전체</button>
+              <button class="chip" data-category="정보처리기사">정보처리기사</button>
+              <button class="chip" data-category="컴퓨터활용능력">컴퓨터활용능력</button>
+              <button class="chip" data-category="기타">기타</button>
+            </div>
+            <select id="statusFilter" aria-label="상태 필터">
+              <option value="전체">모든 상태</option>
+              <option value="복습필요">복습 필요</option>
+              <option value="복습중">복습 중</option>
+              <option value="완료">완료</option>
+            </select>
+          </div>
+          <div class="notes-grid" id="notesGrid"></div>
+        </section>
+
+        <section class="content hidden" id="reviewView">
+          <div class="page-heading">
+            <div><p class="eyebrow">오늘의 복습</p><h1>복습하기</h1></div>
+          </div>
+          <div class="review-wrap" id="reviewWrap"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <form class="modal" id="noteForm">
+        <div class="modal-header">
+          <div><p class="eyebrow">오답 기록</p><h2 id="modalTitle">새 오답 추가</h2></div>
+          <button type="button" class="icon-btn" id="closeModal" aria-label="닫기">×</button>
+        </div>
+        <input type="hidden" id="noteId" />
+        <div class="form-grid">
+          <label>자격증
+            <select id="category" required>
+              <option value="정보처리기사">정보처리기사</option>
+              <option value="컴퓨터활용능력">컴퓨터활용능력</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label>과목
+            <input id="subject" required placeholder="예: 데이터베이스" />
+          </label>
+        </div>
+        <label>문제
+          <textarea id="question" rows="3" required placeholder="틀린 문제를 입력하세요"></textarea>
+        </label>
+        <div class="form-grid">
+          <label>내 오답
+            <input id="wrongAnswer" required placeholder="선택한 답" />
+          </label>
+          <label>정답
+            <input id="correctAnswer" required placeholder="정답" />
+          </label>
+        </div>
+        <label>해설 메모
+          <textarea id="memo" rows="3" placeholder="핵심 개념이나 오답 이유를 기록하세요"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModal">취소</button>
+          <button type="submit" class="primary-btn">저장하기</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
